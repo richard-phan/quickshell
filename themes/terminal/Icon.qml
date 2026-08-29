@@ -16,4 +16,7 @@ QtObject {
 
   // network
   readonly property string networkIcon: "󰢾"
+
+  // audio
+  readonly property string volumeIcon: ""
 }

@@ -7,57 +7,38 @@ import "../../"
 import "../../components"
 
 Rectangle {
-  width: entryWidth
-  height: entryHeight
+  Layout.fillWidth: true
+  height: 25
 
-  color: entryColor
+  color: bgColor
 
-  property int entryWidth
-  property int entryHeight
-  property int entryPadding
-  property color entryColor
+  property color bgColor
   property color textColor
+  property string textFont
 
   property Network network
 
   RowLayout {
-    width: parent.width
+    id: networkEntry
+
     anchors.centerIn: parent
+
+    width: parent.width - 30
 
     Text {
       text: network.name
       color: textColor
-      font.bold: true
+      font.family: textFont
     }
 
     Item {
       Layout.fillWidth: true
     }
 
-    BackgroundButton {
-      btnWidth: 30
-      btnHeight: btnWidth
-
-      radius: 4
-
-      color: Colors.tertiary
-
-      btnText: network.connected ? "" : ""
-      btnTextPointSize: 16
-
-      tapHandler.onTapped: network.connect()
-    }
-
-    BackgroundButton {
-      btnWidth: 30
-      btnHeight: btnWidth
-
-      radius: 4
-
-      color: Colors.error
-
-      btnText: ""
-      btnTextPointSize: 16
+    Text {
+      text: network.signalStrength
+      color: textColor
+      font.family: textFont
     }
   }
 }
