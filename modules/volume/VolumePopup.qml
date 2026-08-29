@@ -10,9 +10,6 @@ AnimatedPopup {
 
   isWindowVisible: WindowStates.volumeVisible
 
-  notchLeft: true
-  notchRight: true
-
   anchors {
     top: true
     right: true
@@ -39,8 +36,8 @@ AnimatedPopup {
         from: 0
         to: 100
 
-        bgColor: Colors.on_primary_container
-        progressColor: AudioService.muted ? Colors.inverse_primary : Colors.on_primary
+        bgColor: Theme.backgroundColor
+        progressColor: Theme.fontColor
 
         value: AudioService.volume
 
@@ -55,10 +52,10 @@ AnimatedPopup {
 
         radius: 4
 
-        color: hoverHandler.hovered ? Colors.primary : "transparent"
+        color: Theme.backgroundColor
 
         btnText: AudioService.muted ? "" : ""
-        btnTextColor: hoverHandler.hovered ? Colors.on_primary : Colors.primary
+        btnTextColor: Theme.fontColor
 
         Layout.alignment: Qt.AlignHCenter
 

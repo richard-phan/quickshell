@@ -10,178 +10,219 @@ AnimatedPopup {
 
   isWindowVisible: WindowStates.mediaVisible
 
-  notchLeft: true
-  notchRight: true
-
   anchors {
     top: true
   }
 
-  RowLayout {
-    id: contentLayout
-
+  ColumnLayout {
     anchors.centerIn: parent
+    width: 500
 
-    spacing: 20
+    spacing: 15
 
-    ClippingWrapperRectangle {
-      width: 150
-      height: 150
-      radius: 20
-      color: Colors.tertiary
+    RowLayout {
+      id: contentLayout
 
-      Image {
-        id: albumArt
-        sourceSize.width: 150
-        sourceSize.height: 150
-        source: MediaService.activePlayer.trackArtUrl
+      Layout.fillWidth: true
+
+      spacing: 20
+
+      Rectangle {
+        width: albumArt.sourceSize.width + (border.width * 2)
+        height: albumArt.sourceSize.width + (border.width * 2)
+
+        color: Theme.backgroundColor
+
+        border.color: Theme.fontColor
+        border.width: Theme.borderWidth
+
+        Image {
+          id: albumArt
+
+          anchors.centerIn: parent
+
+          sourceSize.width: 150
+          sourceSize.height: 150
+          source: MediaService.activePlayer.trackArtUrl
+        }
       }
-    }
 
-    ColumnLayout {
-      id: rightLayout
-
-      width: 300
-      spacing: 15
-
-      Column {
+      ColumnLayout {
         id: trackInfo
 
-        width: rightLayout.width
-        spacing: 2
+        Layout.fillWidth: true
+
+        spacing: 15
 
         Text {
           id: trackTitle
 
-          width: parent.width
+          Layout.fillWidth: true
 
           text: MediaService.activePlayer.trackTitle
+
+          font.family: Theme.font
           font.pointSize: 18
           font.bold: true
+
           elide: Text.ElideRight
 
-          color: Colors.on_surface
+          color: Theme.fontColor
         }
 
         Text {
           id: trackArtist
 
-          width: parent.width
+          Layout.fillWidth: true
 
           text: MediaService.activePlayer.trackArtist
-          color: Colors.on_surface
+
+          font.family: Theme.font
           font.pointSize: 9
+
           elide: Text.ElideRight
+
+          color: Theme.fontColor
         }
 
         Text {
           id: trackAlbum
 
-          width: parent.width
+          Layout.fillWidth: true
 
           text: MediaService.activePlayer.trackAlbum
-          color: Colors.on_surface
+
+          font.family: Theme.font
           font.pointSize: 9
+
           elide: Text.ElideRight
+
+          color: Theme.fontColor
         }
-      }
 
-      Column {
-        id: trackProgress
+        Rectangle {
+          Layout.fillWidth: true
+          height: 1
 
-        width: parent.width
-        spacing: 5
-
-        Item {
-          width: parent.width
-          height: 4
-
-          Rectangle {
-            id: progressBarMax
-
-            anchors.fill: parent
-            radius: height / 2
-            color: Colors.tertiary
-          }
-
-          Rectangle {
-            id: progressBarPercent
-            width: MediaService.durationPercent * progressBarMax.width
-            height: parent.height
-            radius: height / 2
-            color: Colors.on_tertiary
-          }
+          color: Theme.fontColor
         }
 
         RowLayout {
-          width: rightLayout.width
-          height: 1
+          width: parent.width
 
-          Text {
-            text: MediaService.position
-            color: Colors.on_surface
-            Layout.alignment: Qt.AlignLeft
+          spacing: 20
+
+          Button {
+            btnWidth: 20
+            btnHeight: btnWidth
+            btnColor: "transparent"
+
+            icon.text: ""
+            icon.font.pointSize: 15
+            icon.color: Theme.fontColor
+
+            tapHandler.onTapped: MediaService.activePlayer.previous()
           }
 
-          Item {
-            Layout.fillWidth: true
+          Separator {}
+
+          Button {
+            btnWidth: 20
+            btnHeight: btnWidth
+            btnColor: "transparent"
+
+            icon.text: MediaService.isPlaying ? "󰏤" : "󰐊"
+            icon.font.pointSize: 15
+            icon.color: Theme.fontColor
+
+            tapHandler.onTapped: MediaService.activePlayer.togglePlaying()
           }
 
-          Text {
-            text: MediaService.duration
-            color: Colors.on_surface
-            Layout.alignment: Qt.AlignRight
+          Separator {}
+
+          Button {
+            btnWidth: 20
+            btnHeight: btnWidth
+            btnColor: "transparent"
+
+            icon.text: ""
+            icon.font.pointSize: 15
+            icon.color: Theme.fontColor
+
+            tapHandler.onTapped: MediaService.activePlayer.next()
+          }
+
+          Separator {}
+
+          RowLayout {
+            spacing: 10
+
+            Text {
+              id: volumeIcon
+
+              text: ""
+              font.pointSize: 15
+
+              color: Theme.fontColor
+            }
+
+            VolumeSlider {
+              Layout.fillWidth: true
+              Layout.preferredHeight: 15
+
+              from: 0
+              to: 100
+
+              bgColor: Theme.backgroundColor
+              progressColor: Theme.fontColor
+
+              value: AudioService.volume
+
+              orientation: Qt.Horizontal
+
+              onMoved: AudioService.setVolume(value / 100)
+            }
           }
         }
       }
+    }
 
-      RowLayout {
-        width: parent.width
-        spacing: 15
+    RowLayout {
+      spacing: 15
 
-        Item {
-          Layout.fillWidth: true
+      Text {
+        text: MediaService.position
+        font.family: Theme.font
+        color: Theme.fontColor
+        Layout.alignment: Qt.AlignLeft
+      }
+
+      Item {
+        Layout.fillWidth: true
+        height: 12
+
+        Rectangle {
+          id: progressBarMax
+
+          anchors.fill: parent
+          color: Theme.backgroundColor
+
+          border.color: Theme.fontColor
         }
 
-        Button {
-          btnWidth: 20
-          btnHeight: btnWidth
-          btnColor: "transparent"
-
-          icon.text: ""
-          icon.font.pointSize: 20
-          icon.color: Colors.primary
-
-          tapHandler.onTapped: MediaService.activePlayer.previous()
+        Rectangle {
+          id: progressBarPercent
+          width: MediaService.durationPercent * progressBarMax.width
+          height: parent.height
+          color: Theme.fontColor
         }
+      }
 
-        Button {
-          btnWidth: 20
-          btnHeight: btnWidth
-          btnColor: "transparent"
-
-          icon.text: MediaService.isPlaying ? "" : ""
-          icon.font.pointSize: 20
-          icon.color: Colors.primary
-
-          tapHandler.onTapped: MediaService.activePlayer.togglePlaying()
-        }
-
-        Button {
-          btnWidth: 20
-          btnHeight: btnWidth
-          btnColor: "transparent"
-
-          icon.text: ""
-          icon.font.pointSize: 20
-          icon.color: Colors.primary
-
-          tapHandler.onTapped: MediaService.activePlayer.next()
-        }
-
-        Item {
-          Layout.fillWidth: true
-        }
+      Text {
+        text: MediaService.duration
+        font.family: Theme.font
+        color: Theme.fontColor
+        Layout.alignment: Qt.AlignRight
       }
     }
   }

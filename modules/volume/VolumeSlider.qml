@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Controls.Basic
 
+import "../../"
+
 Slider {
   id: root
 
@@ -10,16 +12,16 @@ Slider {
   handle: Item {}
 
   background: Rectangle {
-    radius: parent.height / 2
-
     color: root.bgColor
 
-    Rectangle {
-      y: parent.height - (root.value / 100 * parent.height)
-      width: parent.width
-      height: root.value / 100 * parent.height
+    border.width: Theme.borderWidth
+    border.color: Theme.progressColor
 
-      radius: width / 2
+    Rectangle {
+      x: root.orientation == Qt.Horizontal ? parent.width - (root.value / 100 * parent.width) : 0
+      y: root.orientation == Qt.Vertical ? parent.height - (root.value / 100 * parent.height) : 0
+      width: root.orientation == Qt.Horizontal ? root.value / 100 * parent.height : parent.width
+      height: root.orientation == Qt.Vertical ? root.value / 100 * parent.height : parent.height
 
       color: root.progressColor
     }

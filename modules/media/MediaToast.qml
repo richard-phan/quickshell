@@ -10,9 +10,6 @@ AnimatedPopup {
 
   isWindowVisible: WindowStates.mediaToastVisible
 
-  notchLeft: true
-  notchRight: true
-
   anchors.top: true
 
   Connections {
@@ -29,21 +26,15 @@ AnimatedPopup {
 
   RowLayout {
     anchors.centerIn: parent
-    width: 300
+    width: 200
 
     spacing: 20
 
-    ClippingWrapperRectangle {
-      width: 50
-      height: 50
-      radius: 5
+    Image {
+      sourceSize.width: 50
+      sourceSize.height: 50
 
-      Image {
-        sourceSize.width: 50
-        sourceSize.height: 50
-
-        source: MediaService.activePlayer.trackArtUrl
-      }
+      source: MediaService.activePlayer.trackArtUrl
     }
 
     ColumnLayout {
@@ -56,10 +47,11 @@ AnimatedPopup {
         text: MediaService.activePlayer.trackTitle
         elide: Text.ElideRight
 
-        font.pointSize: 12
+        font.family: Theme.font
+        font.pointSize: 10
         font.bold: true
 
-        color: Colors.on_surface
+        color: Theme.fontColor
       }
 
       Text {
@@ -68,10 +60,11 @@ AnimatedPopup {
         text: MediaService.activePlayer.trackArtist
         elide: Text.ElideRight
 
-        font.pointSize: 10
+        font.family: Theme.font
+        font.pointSize: 8
         font.bold: true
 
-        color: Colors.on_surface
+        color: Theme.fontColor
       }
     }
   }

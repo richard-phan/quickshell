@@ -53,8 +53,5 @@ Widget {
   text: BatteryService.batteryPercentage + "%"
   textColor: Colors.on_primary
 
-  MouseArea {
-    anchors.fill: parent
-    onClicked: WindowStates.batteryVisible = !WindowStates.batteryVisible
-  }
+  tapHandler.onTapped: WindowStates.batteryVisible = !WindowStates.batteryVisible
 }

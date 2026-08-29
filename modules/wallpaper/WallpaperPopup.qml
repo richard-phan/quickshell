@@ -12,9 +12,6 @@ AnimatedPopup {
   isWindowVisible: WindowStates.wallpaperVisible
   focusable: true
 
-  notchLeft: true
-  notchRight: true
-
   anchors {
     top: true
   }

@@ -28,7 +28,7 @@ Scope {
       required property var modelData
       screen: modelData
 
-      color: Colors.surface_bright
+      color: Theme.backgroundColor
 
       anchors {
         top: true
@@ -38,46 +38,61 @@ Scope {
 
       implicitHeight: 30
 
-      RowLayout {
-        id: leftLayout
-        anchors.left: parent.left
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.leftMargin: 5
+      Rectangle {
+        anchors.fill: parent
 
-        DashboardWidget {}
+        color: Theme.backgroundColor
 
-        WorkspaceWidget {}
+        border.width: Theme.borderWidth
+        border.color: Theme.borderColor
 
-        MediaWidget {}
+        RowLayout {
+          id: leftLayout
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.leftMargin: 5
 
-        // WindowWidget {}
-      }
+          // DashboardWidget {}
 
-      RowLayout {
-        id: centerLayout
-        anchors.centerIn: parent
-        anchors.verticalCenter: parent.verticalCenter
+          WorkspaceWidget {}
 
-        ClockWidget {}
-      }
+          Separator {}
 
-      RowLayout {
-        id: rightLayout
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.rightMargin: 5
+          MediaWidget {}
 
-        BluetoothWidget {}
+          // WindowWidget {}
+        }
 
-        NetworkWidget {}
+        RowLayout {
+          id: centerLayout
+          anchors.centerIn: parent
+          anchors.verticalCenter: parent.verticalCenter
 
-        AudioWidget {}
+          ClockWidget {}
+        }
 
-        BatteryWidget {}
+        RowLayout {
+          id: rightLayout
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.rightMargin: 5
 
-        NotificationWidget {}
+          BluetoothWidget {}
 
-        PowerWidget {}
+          NetworkWidget {}
+
+          Separator {}
+
+          AudioWidget {}
+
+          BatteryWidget {}
+
+          NotificationWidget {}
+
+          // Separator {}
+
+          // PowerWidget {}
+        }
       }
     }
   }

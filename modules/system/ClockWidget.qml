@@ -2,10 +2,10 @@ import "../../"
 import "../../components"
 
 Widget {
-  bgColor: Colors.primary
+  bgColor: Theme.backgroundColor
   icon: ""
   text: TimeService.time
-  textColor: Colors.on_primary
+  textColor: Theme.fontColor
 
   tapHandler.onTapped: WindowStates.mediaVisible = !WindowStates.mediaVisible
 }

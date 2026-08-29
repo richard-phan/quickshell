@@ -26,8 +26,8 @@ Widget {
     }
   }
 
-  bgColor: Colors.primary
   icon: iconForBluetoothState(Bluetooth.defaultAdapter.state)
+
   text: {
     let connected = [];
     for (const device of Bluetooth.devices.values)
@@ -42,10 +42,8 @@ Widget {
 
     return connected.length + " Connected";
   }
-  textColor: Colors.on_primary
 
-  MouseArea {
-    anchors.fill: parent
-    onClicked: WindowStates.bluetoothVisible = !WindowStates.bluetoothVisible
-  }
+  textVisible: false
+
+  tapHandler.onTapped: WindowStates.bluetoothVisible = !WindowStates.bluetoothVisible
 }

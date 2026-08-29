@@ -21,7 +21,7 @@ Rectangle {
   property Network network
 
   RowLayout {
-    width: parent.width - entryPadding
+    width: parent.width
     anchors.centerIn: parent
 
     Text {

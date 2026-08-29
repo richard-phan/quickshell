@@ -13,7 +13,7 @@ Rectangle {
   width: implicitWidth
   height: implicitHeight
 
-  color: Colors.primary
+  color: Theme.backgroundColor
   radius: 4
 
   Row {
@@ -24,14 +24,16 @@ Rectangle {
       model: 5
 
       delegate: Widget {
-        horizontalPadding: 7
+        horizontalPadding: 5
 
-        bgColor: Hyprland.focusedWorkspace.id === (index + 1) ? Colors.tertiary_container : Colors.primary
+        bgColor: Theme.backgroundColor
 
-        icon: ""
+        icon: Hyprland.focusedWorkspace.id === (index + 1) ? Icon.workspaceActive : Icon.workspaceInactive
+
         text: index + 1
+        textVisible: false
 
-        textColor: Hyprland.focusedWorkspace.id === (index + 1) ? Colors.on_tertiary_container : Colors.on_primary
+        textColor: Theme.fontColor
 
         hoverEnabled: !(Hyprland.focusedWorkspace.id === (index + 1))
         tapHandler.onTapped: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${(index + 1)} })`)

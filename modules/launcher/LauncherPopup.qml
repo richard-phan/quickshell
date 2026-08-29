@@ -14,9 +14,6 @@ AnimatedPopup {
 
   focusable: true
 
-  notchLeft: true
-  notchRight: true
-
   anchors {
     top: true
   }

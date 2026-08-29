@@ -10,29 +10,26 @@ Rectangle {
   implicitWidth: content.implicitWidth + (2 * horizontalPadding)
   implicitHeight: content.implicitHeight
 
-  color: hoverHandler.hovered && hoverEnabled ? Colors.tertiary : bgColor
+  color: Theme.backgroundColor
 
   radius: 4
 
   property int minWidth: 5
   property int horizontalPadding: 5
   property color bgColor
+
   property string icon
+  property string iconFont: Theme.iconFont
   property int iconSize: 12
+  property bool iconVisible: true
 
   property string text
   property color textColor
+  property bool textVisible: true
   property bool hoverEnabled: true
 
   property alias tapHandler: internalTapHandler
   property alias hoverHandler: internalHoverHandler
-
-  Behavior on color {
-    ColorAnimation {
-      duration: 200
-      easing.type: Easing.Linear
-    }
-  }
 
   RowLayout {
     id: content
@@ -41,26 +38,20 @@ Rectangle {
 
     Text {
       text: background.icon
-      color: hoverHandler.hovered && hoverEnabled ? Colors.on_secondary : background.textColor
-      font.family: "JetBrainsMono Nerd Font"
-      font.pointSize: background.iconSize
       Layout.alignment: Qt.AlignVCenter
-      font.bold: true
-
-      Behavior on color {
-        ColorAnimation {
-          duration: 200
-          easing.type: Easing.Linear
-        }
-      }
+      color: Theme.fontColor
+      font.family: background.iconFont // "JetBrainsMono Nerd Font"
+      font.pointSize: background.iconSize
+      visible: iconVisible
     }
 
     Text {
       text: background.text
-      color: hoverHandler.hovered && hoverEnabled ? Colors.on_secondary : background.textColor
       Layout.alignment: Qt.AlignVCenter
-      font.family: "Inter"
+      color: Theme.fontColor
+      font.family: Theme.font //Inter
       font.bold: true
+      visible: textVisible
 
       Behavior on color {
         ColorAnimation {

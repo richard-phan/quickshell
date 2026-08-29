@@ -9,29 +9,29 @@ import Quickshell.Widgets
 AnimatedPopup {
   id: root
 
-  isWindowVisible: WindowStates.bluetoothVisible
-  notchLeft: true
-  notchRight: true
+  isWindowVisible: !WindowStates.bluetoothVisible
 
   anchors {
     top: true
     right: true
   }
 
-  Column {
+  ColumnLayout {
     id: contentLayout
 
     width: 300
+
     anchors.centerIn: parent
-    spacing: 20
 
     RowLayout {
-      width: parent.width
+      Layout.fillWidth: true
 
       Text {
-        text: "Bluetooth"
-        color: Colors.on_surface
-        font.bold: true
+        text: "BLUETOOTH"
+
+        font.family: Theme.font
+        font.pointSize: 12
+        color: Theme.fontColor
       }
 
       Item {
@@ -42,19 +42,17 @@ AnimatedPopup {
         btnWidth: 30
         btnHeight: 30
         radius: 4
-        color: hoverHandler.hovered ? Colors.inverse_primary : "transparent"
-        btnText: ""
-        btnTextColor: hoverHandler.hovered ? Colors.on_primary_container : Colors.on_primary
+        color: Theme.backgroundColor
+        btnText: "REFRESH "
+        btnTextColor: Theme.fontColor
       }
+    }
 
-      BackgroundButton {
-        btnWidth: 30
-        btnHeight: 30
-        radius: 4
-        color: BluetoothService.enabled ? Colors.green : Colors.red
-        btnText: BluetoothService.enabled ? "" : ""
-        tapHandler.onTapped: Bluetooth.defaultAdapter.enabled = !BluetoothdefaultAdapter.enabled
-      }
+    Rectangle {
+      Layout.fillWidth: true
+      height: 1
+
+      color: Theme.fontColor
     }
 
     ColumnLayout {

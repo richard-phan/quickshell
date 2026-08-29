@@ -13,9 +13,6 @@ AnimatedPopup {
 
   expectedMaxHeight: 380
 
-  notchLeft: true
-  notchRight: true
-
   anchors {
     top: true
     right: true

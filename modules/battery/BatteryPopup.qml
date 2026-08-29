@@ -10,9 +10,6 @@ AnimatedPopup {
 
   isWindowVisible: WindowStates.batteryVisible
 
-  notchLeft: true
-  notchRight: true
-
   anchors {
     top: true
     right: true

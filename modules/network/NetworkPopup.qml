@@ -11,9 +11,6 @@ AnimatedPopup {
 
   isWindowVisible: WindowStates.networkVisible
 
-  notchLeft: true
-  notchRight: true
-
   anchors {
     top: true
     right: true
