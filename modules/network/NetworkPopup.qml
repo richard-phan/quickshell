@@ -9,7 +9,7 @@ import "../../components"
 AnimatedPopup {
   id: root
 
-  isWindowVisible: !WindowStates.networkVisible
+  isWindowVisible: WindowStates.networkVisible
 
   anchors {
     top: true

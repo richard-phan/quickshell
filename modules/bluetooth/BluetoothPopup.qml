@@ -61,7 +61,7 @@ AnimatedPopup {
         delegate: BluetoothEntry {
           backgroundColor: Theme.backgroundColor
 
-          icon: "ICON"
+          icon: model.icon
           deviceName: model.name
           connectionStatus: model.connected ? "Connected" : "Paired"
           battery: model.batteryAvailable ? model.battery * 100 : ""

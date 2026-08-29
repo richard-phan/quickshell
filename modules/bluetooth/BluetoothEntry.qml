@@ -26,10 +26,14 @@ Rectangle {
 
     spacing: 15
 
-    Text {
-      text: icon
-      color: textColor
-      font.family: textFont
+    Item {
+      width: 24
+      height: 24
+
+      Image {
+        anchors.fill: parent
+        source: Quickshell.iconPath(icon)
+      }
     }
 
     ColumnLayout {
