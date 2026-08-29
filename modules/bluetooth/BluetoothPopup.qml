@@ -1,15 +1,16 @@
-import "../../"
-import "../../components"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Widgets
 
+import "../../"
+import "../../components"
+
 AnimatedPopup {
   id: root
 
-  isWindowVisible: !WindowStates.bluetoothVisible
+  isWindowVisible: WindowStates.bluetoothVisible
 
   anchors {
     top: true
@@ -19,33 +20,18 @@ AnimatedPopup {
   ColumnLayout {
     id: contentLayout
 
-    width: 300
+    width: 250
 
     anchors.centerIn: parent
 
-    RowLayout {
-      Layout.fillWidth: true
+    spacing: 10
 
-      Text {
-        text: "BLUETOOTH"
+    Text {
+      text: "BLUETOOTH"
 
-        font.family: Theme.font
-        font.pointSize: 12
-        color: Theme.fontColor
-      }
-
-      Item {
-        Layout.fillWidth: true
-      }
-
-      BackgroundButton {
-        btnWidth: 30
-        btnHeight: 30
-        radius: 4
-        color: Theme.backgroundColor
-        btnText: "REFRESH "
-        btnTextColor: Theme.fontColor
-      }
+      font.family: Theme.font
+      font.pointSize: 12
+      color: Theme.fontColor
     }
 
     Rectangle {
@@ -55,138 +41,30 @@ AnimatedPopup {
       color: Theme.fontColor
     }
 
+    Text {
+      text: "Paired Devices"
+      color: Theme.fontColor
+      font.family: Theme.font
+      font.pointSize: 12
+    }
+
     ColumnLayout {
       width: parent.width
-      spacing: 5
+
+      spacing: 10
 
       Repeater {
         id: devices
 
         model: BluetoothService.devices
 
-        delegate: Rectangle {
-          id: deviceRow
+        delegate: BluetoothEntry {
+          backgroundColor: Theme.backgroundColor
 
-          width: parent.width
-          implicitHeight: row.implicitHeight + 20
-          color: Colors.primary_container
-          radius: 10
-
-          RowLayout {
-            id: row
-
-            anchors.fill: parent
-            anchors.margins: 10
-            spacing: 10
-
-            Item {
-              width: 40
-              height: width
-
-              Rectangle {
-                anchors.fill: parent
-                radius: 4
-                color: Colors.on_primary_container
-              }
-
-              IconImage {
-                width: 40
-                height: 40
-                source: Quickshell.iconPath(modelData.icon)
-              }
-            }
-
-            ColumnLayout {
-              Text {
-                text: modelData.name
-                color: Colors.on_primary_container
-                font.bold: true
-              }
-
-              Text {
-                text: modelData.connected ? "Connected" : "Paired"
-                color: Colors.primary
-                font.bold: true
-              }
-            }
-
-            Item {
-              Layout.fillWidth: true
-            }
-
-            Text {
-              text: modelData.batteryAvailable ? modelData.battery * 100 + "%" : ""
-              color: Colors.on_primary_container
-              font.bold: true
-            }
-
-            RowLayout {
-              spacing: 0
-
-              Rectangle {
-                id: connectionBox
-
-                width: 40
-                height: 40
-                topLeftRadius: 4
-                bottomLeftRadius: 4
-                color: Colors.on_primary_container
-
-                Text {
-                  id: connectionIcon
-
-                  text: modelData.connected ? "" : ""
-                  anchors.centerIn: parent
-                  font.pointSize: 16
-                  color: Colors.primary_container
-                }
-
-                MouseArea {
-                  id: hoverAreaConnect
-
-                  anchors.fill: parent
-                  hoverEnabled: true
-                  onClicked: {
-                    modelData.connected = !modelData.connected;
-                  }
-                }
-              }
-
-              Rectangle {
-                id: forgetBox
-
-                width: 40
-                height: 40
-                topRightRadius: 4
-                bottomRightRadius: 4
-                color: Colors.red
-
-                Text {
-                  text: ""
-                  font.pointSize: 16
-                  anchors.centerIn: parent
-                }
-
-                MouseArea {
-                  id: hoverAreaForget
-
-                  anchors.fill: parent
-                  hoverEnabled: true
-                  onContainsMouseChanged: {
-                    if (hoverAreaForget.containsMouse)
-                      forgetBox.color = Qt.lighter(parent.color, 1.3);
-                    else
-                      forgetBox.color = Colors.red;
-                  }
-                  onClicked: {
-                    console.log("forgetting device");
-                    if (modelData.paired)
-                      modelData.forget();
-                  }
-                }
-              }
-            }
-          }
+          icon: "ICON"
+          deviceName: model.name
+          connectionStatus: model.connected ? "Connected" : "Paired"
+          battery: model.batteryAvailable ? model.battery * 100 : ""
         }
       }
     }
