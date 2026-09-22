@@ -95,4 +95,14 @@ Item {
   function toggleWifi() {
     Networking.wifiEnabled = !Networking.wifiEnabled;
   }
+
+  function getSignalIcon(signal) {
+    if (signal >= .67) {
+      return "󰢾";
+    } else if (signal >= .34) {
+      return "󰢽";
+    } else {
+      return "󰢼";
+    }
+  }
 }

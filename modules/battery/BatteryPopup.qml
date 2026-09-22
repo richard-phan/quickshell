@@ -23,15 +23,48 @@ AnimatedPopup {
     spacing: 10
 
     Text {
-      text: "Battery: " + BatteryService.powerMode
-      color: Colors.on_surface
-      font.bold: true
+      text: "BATTERY"
+      font.family: Theme.font
+      color: Theme.fontColor
+      font.pointSize: 12
+    }
+
+    Rectangle {
+      Layout.fillWidth: true
+      height: 1
+      color: Theme.fontColor
     }
 
     Text {
-      text: "Power profile: " + BatteryService.powerProfile
-      color: Colors.on_surface
-      font.bold: true
+      text: "Status: " + BatteryService.powerMode
+      font.family: Theme.font
+      color: Theme.fontColor
+    }
+
+    Text {
+      text: {
+        switch (BatteryService.state) {
+        case UPowerDevice.Charging:
+          return "Time until full: " + BatteryService.timeToFull;
+        case UPowerDevice.Discharging:
+          return "Time until empty: " + BatteryService.timeToEMpty;
+        }
+      }
+
+      font.family: Theme.font
+      color: Theme.fontColor
+    }
+
+    Rectangle {
+      Layout.fillWidth: true
+      height: 1
+      color: Theme.fontColor
+    }
+
+    Text {
+      text: "Mode: " + BatteryService.powerProfile
+      font.family: Theme.font
+      color: Theme.fontColor
     }
 
     Row {

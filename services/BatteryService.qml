@@ -5,6 +5,8 @@ import Quickshell.Services.UPower
 
 QtObject {
   readonly property bool isReady: UPower.displayDevice.ready
+  readonly property int state: UPower.displayDevice.state
+
   readonly property string powerMode: {
     switch (UPower.displayDevice.state) {
     case UPowerDevice.Unknown:
@@ -25,7 +27,16 @@ QtObject {
       return "Unknown";
     }
   }
+
   readonly property int batteryPercentage: isReady ? Math.round(UPower.displayDevice.percentage * 100) : 0
+
+  readonly property string timeToFull: {
+    const raw_time = UPower.displayDevice.timeToFull;
+    return convertSecondsToTimeString(raw_time);
+  }
+
+  readonly property string timeToEmpty: {}
+
   property string powerProfile: {
     switch (PowerProfiles.profile) {
     case PowerProfile.PowerSaver:
@@ -37,5 +48,14 @@ QtObject {
     default:
       return "Unknown";
     }
+  }
+
+  function convertSecondsToTimeString(seconds) {
+    console.log(seconds);
+    const hour = parseInt(seconds / 3600);
+    const min = parseInt(seconds / 60);
+
+    const hr_string = hour > 0 ? hour + "hr " : "";
+    return hr_string + min + " min";
   }
 }

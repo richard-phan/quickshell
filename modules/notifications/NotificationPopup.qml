@@ -11,8 +11,6 @@ AnimatedPopup {
 
   isWindowVisible: WindowStates.notificationVisible
 
-  expectedMaxHeight: 380
-
   anchors {
     top: true
     right: true
@@ -23,19 +21,17 @@ AnimatedPopup {
 
     width: 300
 
-    anchors.horizontalCenter: parent.horizontalCenter
-    anchors.top: parent.top
-    anchors.topMargin: 20
+    anchors.centerIn: parent
 
-    spacing: 15
+    spacing: 10
 
     RowLayout {
-      width: parent.width
-
       Text {
-        text: "Notifications"
-        font.bold: true
-        color: Colors.on_surface
+        text: "NOTIFICATIONS"
+        font.family: Theme.font
+        font.pointSize: 12
+
+        color: Theme.fontColor
       }
 
       Item {
@@ -48,13 +44,19 @@ AnimatedPopup {
 
         radius: 5
 
-        color: hoverHandler.hovered ? Colors.tertiary : "transparent"
+        color: Theme.backgroundColor
 
         btnText: "Clear all"
-        btnTextColor: hoverHandler.hovered ? Colors.on_tertiary : Colors.on_surface
+        btnTextColor: Theme.fontColor
 
         tapHandler.onTapped: NotificationService.clearAll()
       }
+    }
+
+    Rectangle {
+      Layout.fillWidth: true
+      height: 1
+      color: Theme.fontColor
     }
 
     ScrollView {
@@ -87,16 +89,16 @@ AnimatedPopup {
 
           Layout.alignment: Qt.AlignHCenter
 
-          color: Colors.on_primary_container
-          radius: 10
+          color: Theme.backgroundColor
 
           visible: NotificationService.count == 0
 
           Text {
             text: "No notifications"
-            font.bold: true
+            font.family: Theme.font
+            font.pointSize: 12
 
-            color: "black"
+            color: Theme.fontColor
 
             anchors.centerIn: parent
           }

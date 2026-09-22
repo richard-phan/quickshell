@@ -43,6 +43,7 @@ Rectangle {
         text: deviceName
         color: textColor
         font.family: textFont
+        font.pointSize: 12
       }
 
       Text {

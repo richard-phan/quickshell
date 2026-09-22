@@ -5,6 +5,7 @@ import Quickshell.Networking
 
 import "../../"
 import "../../components"
+import "../../services"
 
 AnimatedPopup {
   id: root
@@ -71,10 +72,10 @@ AnimatedPopup {
       }
 
       Text {
-        text: "SIGNAL"
+        text: NetworkService.getSignalIcon(NetworkService.connectedNetwork.signal)
         color: Theme.fontColor
         font.family: Theme.font
-        font.pointSize: 12
+        font.pointSize: 20
       }
     }
 

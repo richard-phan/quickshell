@@ -16,7 +16,7 @@ AnimatedPopup {
 
   ColumnLayout {
     anchors.centerIn: parent
-    width: 500
+    width: 450
 
     spacing: 15
 
@@ -41,8 +41,8 @@ AnimatedPopup {
 
           anchors.centerIn: parent
 
-          sourceSize.width: 150
-          sourceSize.height: 150
+          sourceSize.width: 110
+          sourceSize.height: 110
           source: MediaService.activePlayer.trackArtUrl
         }
       }
@@ -52,7 +52,7 @@ AnimatedPopup {
 
         Layout.fillWidth: true
 
-        spacing: 15
+        spacing: 10
 
         Text {
           id: trackTitle
